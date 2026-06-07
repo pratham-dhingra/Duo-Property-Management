@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Services — Duo Property Management{% endblock %}
+{% block page_description %}Property management services: maintenance, tenant management, rent collection, lease coordination, inspections, financial reporting, emergency support and vendor coordination.{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Our Services" title="End-to-end property management built around your portfolio" subtitle="From a single rental to multi-building portfolios — every service is designed to keep your operations efficient, your tenants happy and your reporting clear." %}
+
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20 lg:space-y-28">
+    {% for service in services %}
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center
+                  {% if forloop.counter|divisibleby:2 %}lg:[direction:rtl]{% endif %}"
+           data-animate>
+
+        {# Image column #}
+        <div class="lg:[direction:ltr]">
+          <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-secondary shadow-card">
+            {% if service.image %}
+              <img src="{{ service.image.url }}" alt="{{ service.title }}"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 1 %}
+              <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80" alt="Maintenance service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 2 %}
+              <img src="https://images.unsplash.com/photo-1531545514250-9ea3896d1fa9?auto=format&fit=crop&w=900&q=80" alt="Tenant management service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 3 %}
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Rent collection service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 4 %}
+              <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80" alt="Property inspection service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 5 %}
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="Emergency support service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% elif forloop.counter == 6 %}
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Vendor coordination service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80" alt="Property management service image"
+                   class="w-full h-full object-cover" loading="lazy">
+            {% endif %}
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-xl bg-white/95 px-4 py-2 shadow-soft">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent text-white">
+                {% include "partials/_icons.html" with name=service.icon cls="w-5 h-5" %}
+              </span>
+              <span class="font-semibold text-primary text-sm">Service {{ forloop.counter|stringformat:"02d" }}</span>
+            </div>
+          </div>
+        </div>
+
+        {# Content column #}
+        <div class="lg:[direction:ltr]">
+          <h2 class="text-3xl md:text-4xl font-bold text-primary leading-tight">{{ service.title }}</h2>
+          <p class="mt-4 text-text-muted leading-relaxed">{{ service.description|linebreaksbr }}</p>
+
+          {% if service.benefit_list %}
+            <div class="mt-6">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-accent">Key Benefits</h3>
+              <ul class="mt-3 grid sm:grid-cols-2 gap-3">
+                {% for b in service.benefit_list %}
+                  <li class="flex gap-2 text-sm text-text">
+                    <span class="text-emerald-500 mt-0.5">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span>
+                    <span>{{ b }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if service.process_list %}
+            <div class="mt-6">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-accent">Our Process</h3>
+              <ol class="mt-3 space-y-2 text-sm text-text-muted list-decimal pl-5">
+                {% for step in service.process_list %}<li>{{ step }}</li>{% endfor %}
+              </ol>
+            </div>
+          {% endif %}
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="{{ service.get_absolute_url }}"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold
+                      text-white hover:bg-secondary transition">
+              Learn more about this service
+              {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+            </a>
+            <a href="{% url 'core:consultation' %}"
+               class="inline-flex items-center gap-2 rounded-xl border border-border bg-white
+                      px-5 py-3 font-semibold text-primary hover:bg-bg transition">
+              Request a quote
+            </a>
+            <a href="{% url 'core:request_service' %}?service={{ service.title|urlencode }}"
+               class="inline-flex items-center gap-2 rounded-xl border border-border bg-white
+                      px-5 py-3 font-semibold text-primary hover:bg-bg transition">
+              Request service
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-text-muted">No services published yet. Add some in the admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "partials/cta_section.html" %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{# Reusable FAQ accordion. Pass: faqs queryset #}
+<div data-accordion class="space-y-3 max-w-3xl mx-auto">
+  {% for faq in faqs %}
+    <div data-accordion-item data-open="false"
+         class="rounded-2xl border border-border bg-white shadow-soft overflow-hidden">
+      <button type="button" data-accordion-trigger
+              class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+        <span class="font-semibold text-primary">{{ faq.question }}</span>
+        <span class="grid h-8 w-8 place-items-center rounded-full bg-bg shrink-0
+                     transition-transform duration-200 [[data-open=true]_&]:rotate-45">
+          <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        </span>
+      </button>
+      <div class="grid grid-rows-[0fr] [[data-open=true]_&]:grid-rows-[1fr] transition-all duration-300">
+        <div class="overflow-hidden">
+          <p class="px-6 pb-6 text-text-muted leading-relaxed">{{ faq.answer|linebreaksbr }}</p>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-center text-text-muted">No FAQs published yet.</p>
+  {% endfor %}
+</div>

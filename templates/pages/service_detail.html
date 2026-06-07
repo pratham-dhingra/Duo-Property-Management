@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}{{ service.title }} — Duo Property Management{% endblock %}
+{% block page_description %}{{ service.short_description }}{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-br from-primary to-secondary text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <nav class="text-sm text-white/60 mb-6" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-accent">Home</a> /
+      <a href="{% url 'services:list' %}" class="hover:text-accent">Services</a> /
+      <span class="text-white">{{ service.title }}</span>
+    </nav>
+    <div class="grid lg:grid-cols-3 gap-10 items-start">
+      <div class="lg:col-span-2">
+        <div class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-accent text-white">
+          {% include "partials/_icons.html" with name=service.icon cls="w-7 h-7" %}
+        </div>
+        <h1 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">{{ service.title }}</h1>
+        <p class="mt-4 text-lg text-white/80 max-w-2xl leading-relaxed">{{ service.short_description }}</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur">
+        <p class="text-sm uppercase tracking-wider text-accent font-semibold">Get started</p>
+        <p class="mt-2 text-white">Talk to our team about including this service in your management plan.</p>
+        <a href="{% url 'core:consultation' %}"
+           class="mt-4 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold
+                  text-white hover:bg-accent-dark transition">
+          Request a quote
+          {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
+    <article class="lg:col-span-2 prose-body">
+      <h2>About this service</h2>
+      <p>{{ service.description|linebreaksbr }}</p>
+
+      {% if service.benefit_list %}
+        <h2>Key benefits</h2>
+        <ul>{% for b in service.benefit_list %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if service.process_list %}
+        <h2>How it works</h2>
+        <ol>{% for step in service.process_list %}<li>{{ step }}</li>{% endfor %}</ol>
+      {% endif %}
+    </article>
+
+    <aside class="space-y-4">
+      <div class="rounded-2xl border border-border bg-white p-6 shadow-soft">
+        <h3 class="font-semibold text-primary">Need help deciding?</h3>
+        <p class="text-sm text-text-muted mt-2">
+          Our specialists will walk you through the right management plan for your property.
+        </p>
+        <a href="{% url 'core:contact' %}" class="mt-4 inline-flex items-center gap-1 font-semibold text-secondary hover:text-accent">
+          Contact us {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+        </a>
+      </div>
+      <a href="{% url 'services:list' %}"
+         class="block rounded-2xl bg-primary text-white p-6 hover:bg-secondary transition">
+        <p class="text-sm text-white/70">All services</p>
+        <p class="mt-1 font-semibold">Explore our full service catalogue →</p>
+      </a>
+    </aside>
+  </div>
+</section>
+
+{% include "partials/cta_section.html" %}
+{% endblock %}

@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+Pillow>=11.0
+dj-database-url>=3.0
+whitenoise>=6.7
+gunicorn>=23.0
+# psycopg (v3) wheel — used when DATABASE_URL points to PostgreSQL.
+psycopg[binary]>=3.2

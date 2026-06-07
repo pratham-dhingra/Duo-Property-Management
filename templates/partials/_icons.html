@@ -1,0 +1,38 @@
+{% comment %}
+  Inline SVG icon library. Render with:
+      {% include "partials/_icons.html" with name="wrench" cls="w-6 h-6" %}
+  Falls back to a neutral building icon if the key is unknown.
+{% endcomment %}
+{% spaceless %}
+{% if name == "wrench" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a4 4 0 015.66 5.66L19 13.6l-8.59 8.6a2 2 0 01-2.83-2.83l8.6-8.59 1.62-1.62a4 4 0 01-2.95-2.46 4 4 0 014.85-4.83l-2.5 2.5a1 1 0 000 1.42l1.42 1.41a1 1 0 001.42 0l2.5-2.5"/></svg>
+{% elif name == "users" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 100-8 4 4 0 000 8zm6 0a3 3 0 100-6 3 3 0 000 6z"/></svg>
+{% elif name == "cash" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2m0-8V6m0 12v2m9-10a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+{% elif name == "clipboard" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+{% elif name == "file-text" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>
+{% elif name == "chart-bar" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6m4 6V5m4 14v-9M5 21h14"/></svg>
+{% elif name == "shield" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+{% elif name == "truck" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z"/></svg>
+{% elif name == "check" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+{% elif name == "phone" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2.3a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-1.6.8a11 11 0 005.5 5.5l.8-1.6a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.7.95V19a2 2 0 01-2 2h-1C8.8 21 3 15.2 3 8V7z"/></svg>
+{% elif name == "mail" %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+{% elif name == "star" %}
+  <svg class="{{ cls|default:'w-5 h-5' }}" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.5 4.6a1 1 0 00.94.68h4.83c.97 0 1.37 1.24.58 1.81l-3.9 2.84a1 1 0 00-.36 1.12l1.49 4.6c.3.92-.76 1.69-1.54 1.12L10.6 17.1a1 1 0 00-1.18 0L5.5 19.7c-.78.57-1.84-.2-1.54-1.12l1.49-4.6a1 1 0 00-.36-1.12L1.2 10c-.79-.57-.39-1.81.58-1.81h4.83a1 1 0 00.95-.68l1.49-4.6z"/></svg>
+{% elif name == "arrow-right" %}
+  <svg class="{{ cls|default:'w-5 h-5' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+{% elif name == "arrow-left" %}
+  <svg class="{{ cls|default:'w-5 h-5' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7 7-7m-7 7h18"/></svg>
+{% else %}
+  <svg class="{{ cls|default:'w-6 h-6' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/></svg>
+{% endif %}
+{% endspaceless %}

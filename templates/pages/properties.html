@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Managed Properties — Duo Property Management{% endblock %}
+{% block page_description %}A showcase of buildings and portfolios professionally managed by our team across the United States.{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Our Portfolio" title="Properties professionally managed by our team" subtitle="A snapshot of the residential, commercial and mixed-use buildings we manage across the country. Every property here is operated by Duo." %}
+
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+      <p class="text-text-muted">
+        {{ paginator.count|default:properties|length }} properties under management
+      </p>
+      <a href="{% url 'core:consultation' %}"
+         class="self-start inline-flex items-center gap-2 text-secondary font-semibold hover:text-accent">
+        Add your property to this portfolio
+        {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+      </a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for p in properties %}
+        <article class="group card-hover rounded-2xl overflow-hidden bg-white border border-border shadow-soft"
+                 data-animate>
+          <div class="relative aspect-[4/3] overflow-hidden bg-secondary">
+            {% if p.image %}
+              <img src="{{ p.image.url }}" alt="{{ p.image_alt|default:p.name }}"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 1 %}
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Modern apartment complex"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 2 %}
+              <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80" alt="Residential community"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 3 %}
+              <img src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=900&q=80" alt="Multi-family building"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 4 %}
+              <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=900&q=80" alt="Luxury apartment building"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 5 %}
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Townhouse community"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% elif forloop.counter == 6 %}
+              <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Commercial mixed-use property"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=900&q=80" alt="Managed property"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   loading="lazy">
+            {% endif %}
+            <span class="absolute top-4 left-4 rounded-lg bg-white/95 px-3 py-1 text-xs font-semibold text-primary uppercase tracking-wide shadow-soft">
+              {{ p.get_property_type_display }}
+            </span>
+            {% if p.is_featured %}
+              <span class="absolute top-4 right-4 rounded-lg bg-accent px-3 py-1 text-xs font-semibold text-white shadow-soft">
+                Featured
+              </span>
+            {% endif %}
+          </div>
+          <div class="p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-text-muted">
+              {{ p.location }}
+            </p>
+            <h2 class="mt-2 text-xl font-semibold text-primary leading-tight">
+              <a href="{{ p.get_absolute_url|default:'#' }}" class="hover:text-secondary transition">{{ p.name }}</a>
+            </h2>
+            <p class="mt-2 text-sm text-text-muted leading-relaxed line-clamp-3">
+              {{ p.short_description }}
+            </p>
+            <div class="mt-4 flex items-center justify-between pt-4 border-t border-border">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="grid h-8 w-8 place-items-center rounded-lg bg-secondary/10 text-secondary">
+                  {% include "partials/_icons.html" with name="users" cls="w-4 h-4" %}
+                </span>
+                <span><strong class="text-primary">{{ p.units_managed }}</strong>
+                      <span class="text-text-muted">units managed</span></span>
+              </div>
+              {% if p.year_managed_since %}
+                <span class="text-xs text-text-muted">Since {{ p.year_managed_since }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full py-16 text-center text-text-muted">
+          <p>No managed properties have been published yet.</p>
+          <a href="{% url 'core:consultation' %}" class="mt-4 inline-block font-semibold text-secondary hover:text-accent">
+            Become our next managed property →
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      <nav class="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}"
+             class="rounded-lg border border-border bg-white px-4 py-2 text-sm hover:bg-bg">Previous</a>
+        {% endif %}
+        <span class="px-3 text-sm text-text-muted">
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}"
+             class="rounded-lg border border-border bg-white px-4 py-2 text-sm hover:bg-bg">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+{% include "partials/cta_section.html" %}
+{% endblock %}

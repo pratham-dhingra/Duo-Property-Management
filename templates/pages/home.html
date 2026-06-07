@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% load static core_extras %}
+
+{% block page_title %}Duo Property Management — Professional Property Management Solutions{% endblock %}
+{% block page_description %}Premium property management services for owners and tenants — maintenance, tenant management, rent collection, leasing, inspections, financial reporting and 24/7 emergency support.{% endblock %}
+
+{% block content %}
+
+<section class="relative overflow-hidden bg-bg">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-bg via-white to-bg"></div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <div data-animate>
+        <p class="inline-flex items-center gap-2 rounded-full bg-secondary/10 px-4 py-1.5
+                  text-sm font-semibold text-secondary">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Trusted by 500+ property owners
+        </p>
+        <h1 class="mt-5 text-4xl md:text-5xl lg:text-[56px] font-bold leading-[1.1] text-primary">
+          Professional Property
+          <span class="text-secondary">Management</span> Solutions
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-text-muted leading-relaxed">
+          Helping property owners manage tenants, maintenance, operations and rental
+          workflows efficiently — so you can focus on growth, not day-to-day tasks.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="{% url 'core:consultation' %}"
+             class="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5
+                    font-semibold text-white shadow-soft hover:bg-accent-dark transition">
+            Request Management Quote
+            {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+          </a>
+          <a href="{% url 'core:contact' %}"
+             class="inline-flex items-center gap-2 rounded-xl border border-border bg-white
+                    px-6 py-3.5 font-semibold text-primary hover:bg-bg transition">
+            Schedule Consultation
+          </a>
+        </div>
+
+        <div class="mt-10 flex items-center gap-6 text-sm text-text-muted">
+          <div class="flex -space-x-2">
+            <span class="h-9 w-9 rounded-full bg-secondary border-2 border-white"></span>
+            <span class="h-9 w-9 rounded-full bg-accent border-2 border-white"></span>
+            <span class="h-9 w-9 rounded-full bg-primary border-2 border-white"></span>
+          </div>
+          <div>
+            <p class="font-semibold text-primary">4.9 / 5 client satisfaction</p>
+            <p class="text-xs">Based on 200+ owner reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative" data-animate>
+        <div class="relative rounded-2xl overflow-hidden shadow-card aspect-[4/5] lg:aspect-[5/6] bg-secondary">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+               alt="Modern residential building with professional property management"
+               class="w-full h-full object-cover" loading="eager" decoding="async">
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent"></div>
+        </div>
+
+        {# Floating stat — top right #}
+        <div class="hidden md:flex absolute -top-4 -right-4 lg:-right-8 items-center gap-3 rounded-2xl
+                    bg-white shadow-card px-5 py-4">
+          <div class="grid h-12 w-12 place-items-center rounded-xl bg-primary text-white">
+            {% include "partials/_icons.html" with name="users" cls="w-6 h-6" %}
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-primary leading-none">500+</p>
+            <p class="text-xs text-text-muted mt-1">Units Managed</p>
+          </div>
+        </div>
+
+        {# Floating stat — bottom left #}
+        <div class="hidden md:flex absolute -bottom-4 -left-4 lg:-left-8 items-center gap-3 rounded-2xl
+                    bg-white shadow-card px-5 py-4">
+          <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent text-white">
+            {% include "partials/_icons.html" with name="chart-bar" cls="w-6 h-6" %}
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-primary leading-none">98%</p>
+            <p class="text-xs text-text-muted mt-1">Occupancy Rate</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+      {% for stat in hero_stats %}
+        <div class="card-hover rounded-2xl border border-border bg-white p-6 lg:p-8 shadow-soft text-center"
+             data-animate>
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-secondary/10 text-secondary">
+            {% include "partials/_icons.html" with name=stat.icon cls="w-7 h-7" %}
+          </div>
+          <p class="mt-4 text-3xl lg:text-4xl font-bold text-primary">{{ stat.value }}</p>
+          <p class="mt-1 text-sm text-text-muted">{{ stat.label }}</p>
+        </div>
+      {% empty %}
+        {% for s in '1234' %}
+          <div class="card-hover rounded-2xl border border-border bg-white p-6 lg:p-8 shadow-soft text-center">
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-secondary/10 text-secondary">
+              {% include "partials/_icons.html" with name="users" cls="w-7 h-7" %}
+            </div>
+            <p class="mt-4 text-3xl lg:text-4xl font-bold text-primary">—</p>
+            <p class="mt-1 text-sm text-text-muted">Stat label</p>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center" data-animate>
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">What we do</p>
+      <h2 class="mt-2 text-3xl md:text-4xl lg:text-[36px] font-bold text-primary leading-tight">
+        Full-service property management, end to end
+      </h2>
+      <p class="mt-4 text-text-muted leading-relaxed">
+        From day-to-day maintenance to financial reporting, our team handles every
+        operational detail so your properties run smoothly and your tenants stay happy.
+      </p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for service in services %}
+        <a href="{{ service.get_absolute_url }}"
+           class="group card-hover rounded-2xl border border-border bg-white p-7 shadow-soft block"
+           data-animate>
+          <div class="grid h-14 w-14 place-items-center rounded-xl bg-primary text-white
+                      group-hover:bg-accent transition">
+            {% include "partials/_icons.html" with name=service.icon cls="w-7 h-7" %}
+          </div>
+          <h3 class="mt-5 text-xl font-semibold text-primary">{{ service.title }}</h3>
+          <p class="mt-2 text-sm text-text-muted leading-relaxed">{{ service.short_description }}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-secondary font-semibold text-sm
+                       group-hover:text-accent transition">
+            Learn more
+            {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+          </span>
+        </a>
+      {% empty %}
+        <p class="col-span-full text-center text-text-muted">
+          Services will appear here once added in the admin panel.
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="relative" data-animate>
+        <div class="rounded-2xl overflow-hidden shadow-card aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+               alt="Property management team collaborating on building operations and tenant support"
+               class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="hidden md:flex absolute -bottom-6 -right-6 items-center gap-3 rounded-2xl
+                    bg-white shadow-card px-5 py-4 max-w-[260px]">
+          <div class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
+            {% include "partials/_icons.html" with name="check" cls="w-6 h-6" %}
+          </div>
+          <div>
+            <p class="font-semibold text-primary text-sm">24-hour response</p>
+            <p class="text-xs text-text-muted">on maintenance issues</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-animate>
+        <p class="text-accent font-semibold uppercase tracking-wider text-sm">Why choose us</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">
+          An owner-first approach to property operations
+        </h2>
+        <p class="mt-4 text-text-muted leading-relaxed">
+          We treat every property like our own — with transparent reporting,
+          fast maintenance turnaround, and the kind of communication owners actually want.
+        </p>
+
+        <ul class="mt-8 space-y-5">
+          {% for point in why_us_points %}
+            <li class="flex gap-4">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent shrink-0">
+                {% include "partials/_icons.html" with name=point.icon cls="w-5 h-5" %}
+              </span>
+              <div>
+                <h3 class="font-semibold text-primary">{{ point.title }}</h3>
+                <p class="text-sm text-text-muted mt-1 leading-relaxed">{{ point.description }}</p>
+              </div>
+            </li>
+          {% empty %}
+            {% for label in default_why_us_labels %}
+              <li class="flex gap-4">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent shrink-0">
+                  {% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}
+                </span>
+                <div>
+                  <h3 class="font-semibold text-primary">{{ label }}</h3>
+                  <p class="text-sm text-text-muted mt-1">Add details in the admin panel.</p>
+                </div>
+              </li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center" data-animate>
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">How we work</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">
+        A simple, transparent management process
+      </h2>
+      <p class="mt-4 text-text-muted leading-relaxed">
+        From the first walkthrough to monthly reporting, here's exactly what working with us looks like.
+      </p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for step in process_steps %}
+        <div class="relative rounded-2xl border border-border bg-bg p-7 card-hover" data-animate>
+          <span class="absolute -top-5 left-7 grid h-10 w-10 place-items-center rounded-xl
+                       bg-accent text-white font-bold shadow-soft">
+            {{ forloop.counter }}
+          </span>
+          <h3 class="mt-3 text-lg font-semibold text-primary">{{ step.title }}</h3>
+          <p class="mt-2 text-sm text-text-muted leading-relaxed">{{ step.description }}</p>
+        </div>
+      {% empty %}
+        <p class="col-span-full text-center text-text-muted">
+          Add management process steps in the admin panel.
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-slider class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12" data-animate>
+        <div class="max-w-2xl">
+          <p class="text-accent font-semibold uppercase tracking-wider text-sm">What owners say</p>
+          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">
+            Trusted by property owners across the country
+          </h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-slider-prev class="grid h-11 w-11 place-items-center rounded-xl border border-border bg-white hover:bg-bg transition" aria-label="Previous testimonial">
+            {% include "partials/_icons.html" with name="arrow-left" cls="w-5 h-5 text-primary" %}
+          </button>
+          <button type="button" data-slider-next class="grid h-11 w-11 place-items-center rounded-xl border border-border bg-white hover:bg-bg transition" aria-label="Next testimonial">
+            {% include "partials/_icons.html" with name="arrow-right" cls="w-5 h-5 text-primary" %}
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div data-slider-track class="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
+        {% for t in testimonials %}
+          <article class="snap-start shrink-0 w-[88%] sm:w-[60%] lg:w-[32%] rounded-2xl bg-white
+                          border border-border shadow-soft p-7 card-hover flex h-full flex-col min-h-[28rem]">
+            <div class="flex items-center gap-1 text-accent mb-4">
+              {% for i in t.rating|times %}{% include "partials/_icons.html" with name="star" cls="w-4 h-4" %}{% endfor %}
+            </div>
+            <div class="mt-4 flex-1">
+              <p class="text-text leading-relaxed">"{{ t.quote }}"</p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 pt-5 border-t border-border">
+              {% if t.photo %}
+                <img src="{{ t.photo.url }}" alt="{{ t.full_name }}" class="h-12 w-12 rounded-full object-cover">
+              {% else %}
+                <span class="grid h-12 w-12 place-items-center rounded-full bg-primary text-white font-bold">
+                  {{ t.full_name|first }}
+                </span>
+              {% endif %}
+              <div>
+                <p class="font-semibold text-primary">{{ t.full_name }}</p>
+                <p class="text-xs text-text-muted">{{ t.role }}</p>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_section.html" %}
+
+{% endblock %}

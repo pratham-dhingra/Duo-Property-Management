@@ -1,0 +1,14 @@
+{# Reusable inner-page hero header. Pass: title, subtitle, eyebrow #}
+<section class="bg-gradient-to-br from-primary to-secondary text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+    {% if eyebrow %}
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm mb-3">{{ eyebrow }}</p>
+    {% endif %}
+    <h1 class="text-4xl md:text-5xl lg:text-[42px] font-bold leading-tight max-w-3xl">
+      {{ title }}
+    </h1>
+    {% if subtitle %}
+      <p class="mt-5 max-w-2xl text-lg text-white/80 leading-relaxed">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+</section>

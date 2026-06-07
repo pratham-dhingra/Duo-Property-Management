@@ -1,0 +1,36 @@
+{% comment %}
+  Per-page SEO. Children can override with the page_title / page_description
+  blocks. SiteSettings.path-matched SEOSettings (from context_processor) wins.
+{% endcomment %}
+{% spaceless %}
+{% with default_title="Duo Property Management — Professional Property Management Solutions" %}
+{% with default_desc="Full-service property management for owners and tenants — maintenance, rent collection, leasing, inspections, financial reporting and 24/7 support." %}
+
+<title>{% if seo %}{{ seo.title }}{% else %}{% block page_title %}{{ default_title }}{% endblock %}{% endif %}</title>
+
+<meta name="description" content="{% if seo %}{{ seo.description }}{% else %}{% block page_description %}{{ default_desc }}{% endblock %}{% endif %}">
+<meta name="keywords" content="{% if seo %}{{ seo.keywords }}{% else %}{% block page_keywords %}property management services, rental property management, tenant management, property maintenance, building management, landlord support, property operations, maintenance coordination, rental management company, apartment management services{% endblock %}{% endif %}">
+
+{% if seo.canonical_url %}<link rel="canonical" href="{{ seo.canonical_url }}">{% else %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endif %}
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.company_name|default:'Duo Property Management' }}">
+<meta property="og:title" content="{% if seo %}{{ seo.title }}{% else %}{{ default_title }}{% endif %}">
+<meta property="og:description" content="{% if seo %}{{ seo.description }}{% else %}{{ default_desc }}{% endif %}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+{% if seo.og_image %}
+  <meta property="og:image" content="{{ seo.og_image.url }}">
+  <meta name="twitter:image" content="{{ seo.og_image.url }}">
+{% elif site.logo %}
+  <meta property="og:image" content="{{ site.logo.url }}">
+  <meta name="twitter:image" content="{{ site.logo.url }}">
+{% endif %}
+<meta property="og:image:alt" content="{{ site.company_name|default:'Duo Property Management' }}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% if seo %}{{ seo.title }}{% else %}{{ default_title }}{% endif %}">
+<meta name="twitter:description" content="{% if seo %}{{ seo.description }}{% else %}{{ default_desc }}{% endif %}">
+
+<meta name="robots" content="index, follow">
+{% endwith %}{% endwith %}
+{% endspaceless %}

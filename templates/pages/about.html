@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}About Us — Duo Property Management{% endblock %}
+{% block page_description %}Learn about our story, leadership team, mission and values — and what makes Duo Property Management a trusted partner for property owners and tenants.{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="About us" title="Operations excellence for property owners — at every scale" subtitle="We're a team of property managers, operators and technologists building the kind of management service we'd want for our own buildings." %}
+
+{# ---------- Story + image ---------- #}
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div data-animate>
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">Our story</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">
+        Built by operators, for property owners
+      </h2>
+      <p class="mt-5 text-text-muted leading-relaxed">
+        Duo was founded by a group of seasoned property operators who saw the same problems
+        in management firms across the industry: slow maintenance, opaque reporting and
+        owners left in the dark. We set out to build the alternative.
+      </p>
+      <p class="mt-4 text-text-muted leading-relaxed">
+        Today, we manage hundreds of units across the U.S. with a single mission: make property
+        ownership feel as easy as it should — through transparent communication, fast operations,
+        and a service-first culture.
+      </p>
+      <div class="mt-8 grid grid-cols-3 gap-4">
+        <div class="rounded-xl border border-border bg-white p-4">
+          <p class="text-2xl font-bold text-primary">12+</p>
+          <p class="text-xs text-text-muted">Years experience</p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-4">
+          <p class="text-2xl font-bold text-primary">500+</p>
+          <p class="text-xs text-text-muted">Units managed</p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-4">
+          <p class="text-2xl font-bold text-primary">200+</p>
+          <p class="text-xs text-text-muted">Happy owners</p>
+        </div>
+      </div>
+    </div>
+    <div data-animate>
+      <div class="rounded-2xl overflow-hidden shadow-card aspect-[5/6]">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+             alt="Duo property management team in a planning meeting"
+             class="w-full h-full object-cover" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- Mission, Vision, Values ---------- #}
+<section class="py-20 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border border-border bg-bg p-7 card-hover" data-animate>
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-primary text-white">
+          {% include "partials/_icons.html" with name="shield" cls="w-6 h-6" %}
+        </div>
+        <h3 class="mt-5 text-xl font-semibold text-primary">Our Mission</h3>
+        <p class="mt-2 text-sm text-text-muted leading-relaxed">
+          Run every property like it's our own — with fast operations, transparent
+          reporting and tenant experiences owners can be proud of.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg p-7 card-hover" data-animate>
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent text-white">
+          {% include "partials/_icons.html" with name="chart-bar" cls="w-6 h-6" %}
+        </div>
+        <h3 class="mt-5 text-xl font-semibold text-primary">Our Vision</h3>
+        <p class="mt-2 text-sm text-text-muted leading-relaxed">
+          Become the most trusted property management partner in the U.S. —
+          known for operational rigor and obsessive owner care.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-border bg-bg p-7 card-hover" data-animate>
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-white">
+          {% include "partials/_icons.html" with name="users" cls="w-6 h-6" %}
+        </div>
+        <h3 class="mt-5 text-xl font-semibold text-primary">Our Values</h3>
+        <ul class="mt-2 space-y-1 text-sm text-text-muted">
+          <li>· Transparency in every interaction</li>
+          <li>· Speed without sacrificing quality</li>
+          <li>· Long-term thinking over quick wins</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- Timeline ---------- #}
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center mb-14" data-animate>
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">Milestones</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">Our journey so far</h2>
+    </div>
+    <div class="relative mx-auto max-w-3xl">
+      <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px bg-border" aria-hidden="true"></div>
+      {% for item in timeline_items %}
+        <div class="relative pl-12 sm:pl-0 sm:grid sm:grid-cols-2 sm:gap-8 mb-10" data-animate>
+          <span class="absolute left-2 sm:left-1/2 -translate-x-1/2 grid h-5 w-5 place-items-center rounded-full bg-accent ring-4 ring-white"></span>
+          <div class="sm:text-right sm:pr-12 {% if forloop.counter|divisibleby:2 %}sm:order-2 sm:text-left sm:pl-12 sm:pr-0{% endif %}">
+            <p class="text-accent font-bold">{{ item.year }}</p>
+            <h3 class="mt-1 text-lg font-semibold text-primary">{{ item.title }}</h3>
+            <p class="text-sm text-text-muted mt-1">{{ item.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- Team ---------- #}
+{% if team_members %}
+<section class="py-20 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center mb-14" data-animate>
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">Leadership</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold text-primary leading-tight">Meet the team behind Duo</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for m in team_members %}
+        <article class="rounded-2xl border border-border bg-bg overflow-hidden card-hover" data-animate>
+          <div class="aspect-square bg-secondary">
+            {% if m.photo %}
+              <img src="{{ m.photo.url }}" alt="{{ m.full_name }}" class="w-full h-full object-cover">
+            {% elif forloop.counter == 1 %}
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80" alt="{{ m.full_name }}"
+                   class="w-full h-full object-cover">
+            {% elif forloop.counter == 2 %}
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="{{ m.full_name }}"
+                   class="w-full h-full object-cover">
+            {% elif forloop.counter == 3 %}
+              <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80" alt="{{ m.full_name }}"
+                   class="w-full h-full object-cover">
+            {% elif forloop.counter == 4 %}
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="{{ m.full_name }}"
+                   class="w-full h-full object-cover">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=900&q=80" alt="{{ m.full_name }}"
+                   class="w-full h-full object-cover">
+            {% endif %}
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-primary">{{ m.full_name }}</h3>
+            <p class="text-sm text-accent">{{ m.role }}</p>
+            {% if m.bio %}<p class="mt-2 text-sm text-text-muted line-clamp-3">{{ m.bio }}</p>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_section.html" %}
+{% endblock %}

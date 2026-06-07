@@ -1,0 +1,88 @@
+{% load static %}
+<header id="site-nav"
+        class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-border
+               transition-shadow duration-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav class="flex h-20 items-center justify-between" aria-label="Primary">
+      {# ---- Logo ---- #}
+      <a href="{% url 'core:home' %}"
+         class="flex items-center gap-2 text-primary hover:text-secondary transition">
+        {% if site.logo %}
+          <img src="{{ site.logo.url }}" alt="{{ site.company_name }} logo"
+               class="h-9 w-auto" loading="eager">
+        {% else %}
+          <img src="{% static 'images/logo.png' %}" alt="{{ site.company_name|default:'Duo Property Management' }} logo"
+               class="h-9 w-auto" loading="eager">
+        {% endif %}
+      </a>
+
+      {# ---- Desktop links ---- #}
+      <ul class="hidden lg:flex items-center gap-1 text-[15px] font-medium">
+        {% with current=request.path %}
+          {% for label, name, prefix in nav_items %}{% endfor %}
+        {% endwith %}
+        <li><a href="{% url 'core:home' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if request.path == '/' %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Home</a></li>
+        <li><a href="{% url 'services:list' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/services' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Services</a></li>
+        <li><a href="{% url 'properties:list' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/properties' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Managed Properties</a></li>
+        <li><a href="{% url 'core:about' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/about' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">About</a></li>
+        <li><a href="{% url 'core:owner_resources' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/owner-resources' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Resources</a></li>
+        <li><a href="{% url 'blog:list' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/blog' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Blog</a></li>
+        <li><a href="{% url 'core:contact' %}"
+               class="px-3 py-2 rounded-lg hover:bg-bg hover:text-primary transition
+                      {% if '/contact' in request.path %}text-primary font-semibold{% else %}text-text-muted{% endif %}">Contact</a></li>
+      </ul>
+
+      {# ---- CTA + mobile button ---- #}
+      <div class="flex items-center gap-3">
+        <a href="{% url 'core:consultation' %}"
+           class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-accent
+                  px-5 py-2.5 text-white font-semibold shadow-soft
+                  hover:bg-accent-dark transition">
+          Get Free Consultation
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+        <button id="mobile-nav-toggle" type="button"
+                class="lg:hidden grid h-11 w-11 place-items-center rounded-lg
+                       border border-border text-primary"
+                aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  {# ---- Mobile drawer ---- #}
+  <div id="mobile-nav"
+       class="lg:hidden hidden border-t border-border bg-white">
+    <div class="px-4 py-4 space-y-1 text-[15px] font-medium">
+      <a href="{% url 'core:home' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Home</a>
+      <a href="{% url 'services:list' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Services</a>
+      <a href="{% url 'properties:list' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Managed Properties</a>
+      <a href="{% url 'core:about' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">About</a>
+      <a href="{% url 'core:owner_resources' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Owner Resources</a>
+      <a href="{% url 'core:tenant_support' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Tenant Support</a>
+      <a href="{% url 'blog:list' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Blog</a>
+      <a href="{% url 'core:contact' %}" class="block rounded-lg px-3 py-2.5 hover:bg-bg">Contact</a>
+      <a href="{% url 'core:consultation' %}"
+         class="mt-2 block text-center rounded-xl bg-accent px-5 py-3 text-white font-semibold">
+        Get Free Consultation
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Request Service — Duo Property Management{% endblock %}
+{% block page_description %}Request a service from Duo Property Management.{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Request Service" title=service_name|default:"Request a Service" subtitle="Tell us which service you need and a member of our team will contact you." %}
+
+<section class="py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
+
+    <div class="lg:col-span-2 rounded-2xl border border-border bg-white p-8 lg:p-10 shadow-soft" data-animate>
+      <h2 class="text-2xl font-bold text-primary">Request service{% if service_name %}: {{ service_name }}{% endif %}</h2>
+      <p class="mt-2 text-sm text-text-muted">Our team typically responds within 24 hours. For emergencies, please call our emergency line as well.</p>
+
+      <form method="post" action="{% url 'inquiries:submit_maintenance' %}" class="mt-8 space-y-5" novalidate id="request_form">
+        {% csrf_token %}
+        {% if service_name %}<input type="hidden" name="service_context" value="{{ service_name }}">{% endif %}
+        
+        {% if form.non_field_errors %}
+          <div class="rounded-xl border border-red-300 bg-red-50 p-4">
+            {% for error in form.non_field_errors %}
+              <p class="text-sm text-red-700">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+        
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include "partials/form_field.html" with field=form.full_name %}
+          {% include "partials/form_field.html" with field=form.email %}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include "partials/form_field.html" with field=form.phone %}
+          {% include "partials/form_field.html" with field=form.service_required %}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include "partials/form_field.html" with field=form.category %}
+          {% include "partials/form_field.html" with field=form.property_address %}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include "partials/form_field.html" with field=form.unit_number %}
+          {% include "partials/form_field.html" with field=form.preferred_access_time %}
+        </div>
+        {% include "partials/form_field.html" with field=form.description %}
+
+        <label class="flex items-start gap-3 rounded-xl border border-border bg-bg p-4 cursor-pointer">
+          {{ form.is_emergency }}
+          <span>
+            <span class="font-semibold text-primary">This is an emergency</span>
+            <span class="block text-xs text-text-muted">Mark this if there is immediate risk to safety or major property damage.</span>
+          </span>
+        </label>
+
+        <button type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-accent
+                       px-6 py-3.5 font-semibold text-white shadow-soft hover:bg-accent-dark transition">
+          Submit request
+          {% include "partials/_icons.html" with name="arrow-right" cls="w-4 h-4" %}
+        </button>
+      </form>
+    </div>
+
+    <aside class="space-y-4" data-animate>
+      <div class="rounded-2xl bg-red-50 border border-red-200 p-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-red-600">Emergency line</p>
+        <p class="mt-2 text-2xl font-bold text-primary">{{ site.emergency_phone|default:'+1 (972) 878-4926' }}</p>
+        <p class="text-sm text-text-muted mt-1">Available 24/7 for urgent maintenance issues.</p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-white p-6 shadow-soft">
+        <h3 class="font-semibold text-primary">What we handle</h3>
+        <ul class="mt-4 space-y-3 text-sm text-text-muted">
+          <li class="flex gap-2"><span class="text-emerald-500">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span> Plumbing & water leaks</li>
+          <li class="flex gap-2"><span class="text-emerald-500">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span> Electrical issues</li>
+          <li class="flex gap-2"><span class="text-emerald-500">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span> Heating & cooling</li>
+          <li class="flex gap-2"><span class="text-emerald-500">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span> Appliance failures</li>
+          <li class="flex gap-2"><span class="text-emerald-500">{% include "partials/_icons.html" with name="check" cls="w-5 h-5" %}</span> Pest control & structural</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
